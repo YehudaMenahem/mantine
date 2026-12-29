@@ -58,4 +58,42 @@ describe('@mantine/hooks/use-toggle', () => {
     act(() => hook.result.current[1]());
     expect(hook.result.current[0]).toBe(true);
   });
+
+  it('cycles through options when undefined is first', () => {
+    const hook = renderHook(() => useToggle([undefined, true, false] as const));
+    expect(hook.result.current[0]).toBe(undefined);
+
+    act(() => hook.result.current[1]());
+    expect(hook.result.current[0]).toBe(true);
+
+    act(() => hook.result.current[1]());
+    expect(hook.result.current[0]).toBe(false);
+
+    act(() => hook.result.current[1]());
+    expect(hook.result.current[0]).toBe(undefined);
+  });
+
+  it('cycles through options when undefined is last', () => {
+    const hook = renderHook(() => useToggle([false, true, undefined] as const));
+    expect(hook.result.current[0]).toBe(false);
+
+    act(() => hook.result.current[1]());
+    expect(hook.result.current[0]).toBe(true);
+
+    act(() => hook.result.current[1]());
+    expect(hook.result.current[0]).toBe(undefined);
+
+    act(() => hook.result.current[1]());
+    expect(hook.result.current[0]).toBe(false);
+  });
+
+  it('allows setting undefined explicitly', () => {
+    const hook = renderHook(() => useToggle([false, true, undefined] as const));
+
+    act(() => hook.result.current[1](undefined));
+    expect(hook.result.current[0]).toBe(undefined);
+
+    act(() => hook.result.current[1]());
+    expect(hook.result.current[0]).toBe(false);
+  });
 });
