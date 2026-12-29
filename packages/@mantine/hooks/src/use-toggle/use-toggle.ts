@@ -1,4 +1,4 @@
-import { useReducer } from 'react';
+import { useCallback, useReducer } from 'react';
 
 const cycle = Symbol('use-toggle.cycle');
 
@@ -22,9 +22,9 @@ export function useToggle<T = boolean>(
     options as T[]
   );
 
-  const toggle = ((...args: [] | [React.SetStateAction<T>]) => {
+  const toggle = useCallback((...args: [] | [React.SetStateAction<T>]) => {
     dispatch(args.length === 0 ? cycle : args[0]);
-  }) as UseToggleAction<T>;
+  }, []) as UseToggleAction<T>;
 
   return [option, toggle];
 }

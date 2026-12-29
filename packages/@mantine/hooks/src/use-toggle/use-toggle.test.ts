@@ -96,4 +96,15 @@ describe('@mantine/hooks/use-toggle', () => {
     act(() => hook.result.current[1]());
     expect(hook.result.current[0]).toBe(false);
   });
+
+  it('keeps the same toggle function reference across renders', () => {
+    const hook = renderHook(() => useToggle(['dark', 'light'] as const));
+    const toggle = hook.result.current[1];
+
+    act(() => hook.result.current[1]());
+    expect(hook.result.current[1]).toBe(toggle);
+
+    hook.rerender();
+    expect(hook.result.current[1]).toBe(toggle);
+  });
 });
